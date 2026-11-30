@@ -44,10 +44,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.0",
-  "pytest-asyncio>=0.23",
-  "mypy>=1.10",
-  "ruff>=0.5",
+  "pytest>=9.1.1",
+  "pytest-asyncio>=1.4.0",
+  "mypy>=2.3.1",
+  "ruff>=0.16.7",
   "mcp>=1.9",
 ]
 
@@ -71,6 +71,8 @@ include = ["src/flanj", "README.md", "LICENSE", "NOTICE", "pyproject.toml"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+# Explicit, so a pytest-asyncio release that changes the default cannot change test behaviour.
+asyncio_default_fixture_loop_scope = "function"
 filterwarnings = ["error"]
 
 [tool.ruff]
